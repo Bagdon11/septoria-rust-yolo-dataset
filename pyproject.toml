@@ -1,0 +1,8 @@
+[project]
+name = "septoria-rust-yolo-dataset"
+version = "0.1.0"
+description = "Dataset tooling for Septoria, stripe rust, and leaf rust YOLO detection"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "ultralytics>=8.3,<9",
+]

@@ -1,0 +1,4 @@
+septoria
+stripe_rust
+leaf_rust
+

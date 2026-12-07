@@ -1,0 +1,27 @@
+# Keep original and processed image collections out of Git.
+data/incoming/*
+!data/incoming/.gitkeep
+!data/incoming/images/
+data/incoming/images/*
+!data/incoming/images/.gitkeep
+!data/incoming/labels/
+data/incoming/labels/*
+!data/incoming/labels/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/uploads/**
+runs/**
+models/*.pt
+models/*.onnx
+models/*.engine
+*.pyc
+__pycache__/
+.venv/
+.env
+
+# Local annotation exports and machine-specific settings.
+annotation_exports/
+.cvat/
+.DS_Store
+Thumbs.db
+
