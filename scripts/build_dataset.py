@@ -11,7 +11,7 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
-CLASS_NAMES = ("septoria", "stripe_rust", "leaf_rust")
+CLASS_NAMES = ("septoria", "stripe_rust", "leaf_rust", "black_rust")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 SPLITS = ("train", "val", "test")
 
@@ -79,7 +79,7 @@ def validate_label(path: Path, image_id: str) -> list[int]:
         except ValueError:
             fail(f"{image_id}: non-numeric YOLO row at line {line_number}")
         if not 0 <= class_id < len(CLASS_NAMES):
-            fail(f"{image_id}: class_id {class_id} is not 0, 1, or 2")
+            fail(f"{image_id}: class_id {class_id} is not 0, 1, 2, or 3")
         if not all(0.0 <= value <= 1.0 for value in (x, y, width, height)):
             fail(f"{image_id}: coordinates outside 0-1 at line {line_number}")
         if width <= 0 or height <= 0:

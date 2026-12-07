@@ -2,13 +2,14 @@
 
 ## 1. Objective
 
-Build an image dataset for a model that locates and classifies three fungal disease types:
+Build an image dataset for a model that locates and classifies four fungal disease types:
 
 - `septoria`
 - `stripe_rust`
 - `leaf_rust`
+- `black_rust`
 
-The model should draw bounding boxes around visible disease lesions or affected regions and assign one of the three labels to each box. This is an **object-detection task**, not a binary classifier or a text-only LLM task.
+The model should draw bounding boxes around visible disease lesions or affected regions and assign one of the four labels to each box. This is an **object-detection task**, not a binary classifier or a text-only LLM task.
 
 Use a vision detector such as a pretrained YOLO, RT-DETR, or Faster R-CNN-style model. A multimodal LLM may later describe the detector output, but should not replace a properly evaluated detector.
 
@@ -19,6 +20,7 @@ Images will be brought back to the computer and you will decide whether visible 
 - Septoria
 - Stripe rust
 - Leaf rust
+- Black rust
 - None of those diseases
 - Too uncertain to label safely
 
@@ -28,17 +30,18 @@ Because one person will make the decisions, use a reproducible review protocol, 
 
 ## 3. Critical data requirements
 
-The planned 50,000 Septoria images are a strong start, but they do not by themselves teach the model to separate Septoria from stripe rust and leaf rust.
+The planned 50,000 Septoria images are a strong start, but they do not by themselves teach the model to separate Septoria from stripe rust, leaf rust, and black rust.
 
 Target at least:
 
 - 50,000 representative Septoria-positive images.
 - 15,000-50,000 stripe-rust-positive images.
 - 15,000-50,000 leaf-rust-positive images.
+- 15,000-50,000 black-rust-positive images.
 - 10,000-20,000 healthy/no-disease images.
 - A difficult `no target` set with insect damage, nutrient deficiency, necrosis, senescence, chemical injury, dirt, and similar symptoms.
 
-The exact count is less important than independent examples, diversity, and box quality. Match all three disease classes by crop, growth stage, camera type, region, season, leaf age, and image quality.
+The exact count is less important than independent examples, diversity, and box quality. Match all four disease classes by crop, growth stage, camera type, region, season, leaf age, and image quality.
 
 Prioritize cases that distinguish the diseases:
 
@@ -139,8 +142,8 @@ Store one row per box in `boxes.csv`.
 |---|---|---|
 | `box_id` | `BOX_00000001` | Unique box identifier. |
 | `image_id` | `IMG_00000001` | Link to the image. |
-| `class_name` | `septoria` | `septoria`, `stripe_rust`, or `leaf_rust`. |
-| `class_id` | `0` | 0=Septoria, 1=stripe rust, 2=leaf rust. |
+| `class_name` | `septoria` | `septoria`, `stripe_rust`, `leaf_rust`, or `black_rust`. |
+| `class_id` | `0` | 0=Septoria, 1=stripe rust, 2=leaf rust, 3=black rust. |
 | `x_min` | `120` | Left edge in pixels. |
 | `y_min` | `88` | Top edge in pixels. |
 | `x_max` | `214` | Right edge in pixels. |
@@ -199,7 +202,7 @@ Recommended:
 | Validation | 10-15% | Select model, augmentation, and confidence threshold. |
 | Test | 10-15% | One final independent evaluation. |
 
-Distribute all three disease classes and healthy images across important crop, season, camera, and region groups. Include an unseen-source or unseen-region subset in the test set if possible.
+Distribute all four disease classes and healthy images across important crop, season, camera, and region groups. Include an unseen-source or unseen-region subset in the test set if possible.
 
 ## 11. Preprocessing
 
@@ -236,7 +239,7 @@ Do not train until:
 
 - Every `image_id` in `boxes.csv` exists in `images.csv`.
 - Every box has valid coordinates: `0 <= x_min < x_max <= width` and the same for y.
-- Every box uses one of the three approved classes.
+- Every box uses one of the four approved classes.
 - Confirmed healthy/no-target images contain no target boxes.
 - Unresolved images are excluded from supervised training.
 - No `group_id` crosses splits.
@@ -307,6 +310,7 @@ annotation_guideline_version: 1.0
 class_0: septoria
 class_1: stripe_rust
 class_2: leaf_rust
+class_3: black_rust
 coordinate_convention: zero-based x_min/y_min/x_max/y_max, exclusive max
 images_manifest_sha256: ...
 boxes_manifest_sha256: ...

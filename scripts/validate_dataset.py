@@ -7,7 +7,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-CLASS_COUNT = 3
+CLASS_COUNT = 4
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 
 
@@ -86,7 +86,8 @@ def main() -> None:
         fail("train, validation, and test must each contain images")
     print(
         f"OK: images={dict(image_totals)}, "
-        f"boxes={{0: {box_totals[0]}, 1: {box_totals[1]}, 2: {box_totals[2]}}}"
+        f"boxes={{0: {box_totals[0]}, 1: {box_totals[1]}, "
+        f"2: {box_totals[2]}, 3: {box_totals[3]}}}"
     )
 
 

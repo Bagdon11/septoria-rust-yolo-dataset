@@ -1,16 +1,17 @@
-# Septoria, Stripe Rust, and Leaf Rust YOLO Dataset
+# Septoria, Stripe Rust, Leaf Rust, and Black Rust YOLO Dataset
 
 Ready-to-use repository structure for annotating images and training a YOLO object detector.
 
-## Three fixed classes
+## Four fixed detection classes
 
 | YOLO class ID | Name |
 |---:|---|
 | 0 | `septoria` |
 | 1 | `stripe_rust` |
 | 2 | `leaf_rust` |
+| 3 | `black_rust` |
 
-Healthy plants and unrelated symptoms must receive **no bounding boxes**.
+Healthy plants and unrelated symptoms are deliberately **not a fifth object class**. They must receive **no bounding boxes** and appear as negative/background examples. A `non_disease` object box would usually mean drawing an arbitrary whole-leaf region, which has no consistent lesion boundary and can teach YOLO to report healthy leaves as objects.
 
 ## Recommended annotation software
 
@@ -18,14 +19,14 @@ Use **CVAT** in a browser:
 
 1. Create a project/task.
 2. Upload the original images.
-3. Create exactly three rectangle labels: `septoria`, `stripe_rust`, and `leaf_rust`.
+3. Create exactly four rectangle labels: `septoria`, `stripe_rust`, `leaf_rust`, and `black_rust`.
 4. Draw a tight rectangle around each disease lesion or contiguous affected region.
 5. Add severity as an optional CVAT attribute: `low`, `medium`, or `high`.
 6. Mark healthy/unrelated-damage images as having no boxes.
 7. Do not guess. Place unresolved images in a separate task or reject them from training.
 8. Export in **Ultralytics YOLO Detection 1.0** format for training.
 
-CVAT's YOLO export contains disease boxes but normally does not carry severity attributes. Keep the CVAT project/XML backup if severity must be retained. YOLO trains the three disease classes; it will not predict severity unless severity is represented as additional classes or a second model is trained.
+CVAT's YOLO export contains disease boxes but normally does not carry severity attributes. Keep the CVAT project/XML backup if severity must be retained. YOLO trains the four disease classes; it will not predict severity unless severity is represented as additional classes or a second model is trained.
 
 ## Setup
 
@@ -74,7 +75,7 @@ Every confirmed image needs:
 
 Use the same `group_id` for every frame from the same plant, camera burst, or capture session. This prevents related images from crossing training and test splits.
 
-An unresolved, invalid, or duplicate row can stay in the manifest with a different `annotation_status`; it will not be copied into the processed dataset.
+An unresolved, invalid, or duplicate row can stay in the manifest with a different `annotation_status`; it will not be copied into the processed dataset. Record non-disease images as `target_present=no` with an empty matching YOLO label file.
 
 ## Build the dataset
 
@@ -123,7 +124,7 @@ GitHub should **not** normally contain the original 50,000-image collection. `.g
 
 ## Before large-scale annotation
 
-Annotate a 500-1,000 image pilot first. Include all three disease classes, healthy examples, early symptoms, difficult lookalikes, and several camera/field conditions. Run the builder and validator, inspect the boxes, then train a pilot model before annotating everything.
+Annotate a 500-1,000 image pilot first. Include all four disease classes, healthy/non-disease examples, early symptoms, difficult lookalikes, and several camera/field conditions. Run the builder and validator, inspect the boxes, then train a pilot model before annotating everything.
 
 See [SEPTORIA_DATASET_DOSSIER.md](SEPTORIA_DATASET_DOSSIER.md) and [annotation_guidelines.md](annotation_guidelines.md) for the full protocol.
 

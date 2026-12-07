@@ -1,9 +1,15 @@
 import unittest
 
-from scripts.build_dataset import group_bucket, select_split, SPLITS
+from scripts.build_dataset import CLASS_NAMES, SPLITS, group_bucket, select_split
 
 
 class SplitTests(unittest.TestCase):
+    def test_fixed_class_ids_are_stable(self) -> None:
+        self.assertEqual(
+            CLASS_NAMES,
+            ("septoria", "stripe_rust", "leaf_rust", "black_rust"),
+        )
+
     def test_same_group_always_receives_same_split(self) -> None:
         first = select_split("plant-17", "test-seed", 0.70, 0.15)
         for _ in range(10):
